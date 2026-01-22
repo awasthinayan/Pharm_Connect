@@ -1,0 +1,32 @@
+#node_modules
+npm-debug.log*
+node_modules
+yarn-error.log*
+
+# TypeScript output
+dist/
+build/
+
+# Environment variables
+.env
+
+# Optional logs
+logs/
+*.log
+
+# OS files
+.DS_Store
+Thumbs.db
+
+# VS Code
+.vscode/
+
+# Docker
+# Do NOT include images or containers
+*.dockerfile
+docker-compose.override.yml
+docker-compose.override.yml.local
+docker-compose.override.yml.*.local
+
+# Optional: coverage reports if you use testing
+coverage/
