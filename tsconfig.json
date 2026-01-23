@@ -9,5 +9,7 @@
     "rootDir": "./src",
     "outDir": "./dist",
     "skipLibCheck": true
-  }
+  },
+  "include": ["src/**/*"],
+  "exclude": ["node_modules", "dist", "eslint.config.mts"]
 }
