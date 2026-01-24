@@ -1,10 +1,12 @@
-// eslint-disable-next-line @typescript-eslint/no-unused-vars
-import { Express } from "express";
 import { Router } from "express";
-import { registerUserController } from "../Controller/userController";
+import {
+  registerUserController,
+  UserLoginController,
+} from "../Controller/userController";
 
 const router = Router();
 
 router.post("/register", registerUserController);
+router.post("/login", UserLoginController);
 
 export default router;

@@ -29,4 +29,4 @@ const UserSchema = new Schema<user>(
   { timestamps: true },
 );
 
-export const User = mongoose.model<user>("User",UserSchema)
+export const User = mongoose.model<user>("User", UserSchema);
