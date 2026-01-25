@@ -1,10 +1,11 @@
 import mongoose, { Document, Schema } from "mongoose";
 
-export interface user extends Document {
+export default interface user extends Document {
   name: string;
   email: string;
   password: string;
   createdAt: Date;
+  isVerified:boolean;
 }
 
 const UserSchema = new Schema<user>(
@@ -25,6 +26,10 @@ const UserSchema = new Schema<user>(
       required: true,
       minlength: 6,
     },
+    isVerified:{
+      type:Boolean,
+      default:false
+    }
   },
   { timestamps: true },
 );

@@ -1,9 +1,10 @@
-import { user, User } from "../Schema/Schema";
+import user, { User } from "../Schema/Schema";
 
 export const UserRegister = async (data: {
   name: string;
   email: string;
   password: string;
+  isVerified:boolean;
 }): Promise<user> => {
   const newUser = await User.create(data);
   return newUser;

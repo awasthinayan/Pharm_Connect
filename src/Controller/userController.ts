@@ -1,5 +1,5 @@
 import { Request, Response } from "express";
-import { UserLoginService, UserRegisterService } from "../Services/userService";
+import { UserLoginService, UserRegisterService, verifyOtpService } from "../Services/userService";
 import { error } from "node:console";
 
 export const registerUserController = async (req: Request, res: Response) => {
@@ -12,7 +12,7 @@ export const registerUserController = async (req: Request, res: Response) => {
     // Success response
     res.status(201).json({
       success: true,
-      message: "User registered successfully",
+      message: "OTP send Successfuly to you mail",
       user,
     });
   } catch (error: unknown) {
@@ -23,6 +23,25 @@ export const registerUserController = async (req: Request, res: Response) => {
     });
   }
 };
+
+export const verifyOtpController = async (req: Request, res: Response) => {
+  try {
+    const { otp, sessionId } = req.body;
+
+    if (!otp || !sessionId) {
+      return res.status(400).json({ message: "OTP and sessionId required" });
+    }
+
+    await verifyOtpService(sessionId, otp);
+
+    res.json({ message: "OTP verified. You can now login." });
+  } catch (err: unknown) {
+    res.status(400).json({
+      message: err instanceof Error ? err.message : "OTP verification failed",
+    });
+  }
+};
+
 
 export const UserLoginController = async (req: Request, res: Response) => {
   try {
